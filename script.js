@@ -61,7 +61,7 @@ if (themeToggleBtn) {
         if (body.classList.contains('light-theme')) {
             themeToggleBtn.textContent = '☀'; 
         } else {
-            themeToggleBtn.textContent = '☪'; 
+            themeToggleBtn.textContent = 'ִֶָ࣪☾'; 
         }
     });
 }
