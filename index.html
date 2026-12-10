@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASANE TETO // 重音テト</title>
+    <link rel="icon" href="images/teto.ico" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Montserrat:wght@300;400;600;800;900&family=Orbitron:wght@400;700;900&family=Russo+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dark-theme.css">
+    <link rel="stylesheet" href="light-theme.css">
+
+    <style>
+        /* --- HERO --- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+        .hero-img-left {
+            position: absolute;
+            left: 10%; 
+            bottom: 0;
+            width: 332px;
+            max-width: none;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-img-right {
+            position: absolute;
+            right: 5%;
+            bottom: 0%;
+            width: 365px;
+            max-width: none;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- О ТЕТО --- */
+        .about-content {
+            position: relative;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+        .about-main-card {
+            flex: 0 0 53%;
+        }
+        .about-main-card h3 {
+            font-size: 60px;
+        }
+        .about-side-cards {
+        flex: 0 0 40%;
+        display: block;
+        position: relative;
+        margin-left: 20px;
+        z-index: 2;
+    }
+
+        
+        .side-card {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            width: 100%;
+            max-width: 220px;
+            background: #241F1F;
+            border: 1px solid #808080;
+            border-radius: 30px;
+        }
+        
+        .side-card .num {
+            font-family: 'Orbitron';
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #FF2A4B;
+            margin-bottom: 5px;
+        }
+        .side-card .desc {
+            font-family: 'Orbitron';
+            font-size: 25px;
+            font-weight: 900;
+            color: #AFAEAE;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+        .side-card .sub-desc {
+            font-family: 'Orbitron';
+            font-size: 25px;
+            color: #AFAEAE;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .about-img-360 {
+            position: absolute;
+            right: -220px;
+            bottom: -15px;
+            height: 800px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* --- ПОЛОСА С БАГЕТОМ --- */
+        .quote-banner {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #161616;
+            overflow: hidden;
+            margin: 60px 0;
+        }
+        body.light-theme .quote-banner {
+            background: #8F8F8F !important;
+        }
+        .quote-banner-content {
+            position: relative;
+            width: 1400px;
+            height: 100%;
+            margin: 0 auto;
+        }
+        
+        .quote-banner .deco-img {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .quote-banner .img-baget { height: 230px; left: -250px; top: 90px; transform: rotate(-20deg); }
+        .quote-banner .img-tomato { height: 200px; left: 300px; top: 170px; }
+        .quote-banner .img-teto1 { height: 270px; left: 620px; top: 100px; }
+        .quote-banner .img-chibi { height: 350px; left: 930px; top: 120px; transform: rotate(-20deg) }
+        .quote-banner .img-pear { height: 500px; right: -350px; top: 20px; transform: rotate(15deg); }
+
+        .quote-banner .banner-text {
+            position: absolute;
+            left: 50%;
+            top: 15%;
+            transform: translate(-50%, -50%);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 34px;
+            line-height: 1.3;
+            text-align: center;
+            color: #FF2A4B;
+            z-index: 5;
+            width: 100%;
+        }
+        .quote-banner .banner-text span {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+            margin-left: 450px;
+            color: #FFB347;
+        }
+
+        .quote-banner .deco-sym {
+            position: absolute;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .quote-banner .sym-h1 { font-size: 90px; color: #471717; left: -150px; top: 20px; transform: rotate(-30deg); }
+        .quote-banner .sym-h2 { font-size: 80px; color: #471717; left: 100px; top: 260px; transform: rotate(20deg); }
+        .quote-banner .sym-h3 { font-size: 100px; color: #471717; right: 260px; top: 35px; transform: rotate(15deg); }
+        .quote-banner .sym-n1 { font-size: 140px; font-weight: 950; color: #A9324C; left: 480px; top: 150px; transform: rotate(-25deg); }
+        .quote-banner .sym-n2 { font-size: 150px; font-weight: 950; color: #A9324C; right: 200px; top: 150px; transform: rotate(30deg); }
+        .quote-banner .sym-n3 { font-size: 120px; font-weight: 950; color: #662E2E; right: 145px; top: 90px; transform: rotate(-50deg); }
+        .quote-banner .sym-n4 { font-size: 200px; font-weight: 950; color: #3C3C3C; right: -40px; top: 180px; transform: rotate(35deg); }
+        .quote-banner .sym-teto {
+            position: absolute;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 60px;
+            color: #3C1111;
+            right: 20px;
+            top: 30px;
+            transform: rotate(25deg);
+        }
+
+        /* --- ГАЛЕРЕЯ --- */
+        .gallery-grid {
+            column-count: 4;
+            column-gap: 20px;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            background: #241F1F;
+            border: 2px solid #808080;
+            border-radius: 25px;
+            padding: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: inline-block;
+            width: 100%; 
+            margin-bottom: 20px;
+            box-sizing: border-box; 
+            cursor: pointer; /* Добавлено для модалки */
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: #FF2A4B;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            display: block;
+        }
+        
+        /* --- КНОПКА --- */
+        .gallery-more-btn {
+            display: block;
+            width: fit-content;
+            margin-left: auto; 
+            margin-right: 0;
+            margin-top: 10px;
+            margin-bottom: 60px;
+            padding: 12px 28px;
+            background: transparent;
+            color: #FF2A4B;
+            border: 2px solid #FF2A4B;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-more-btn:hover {
+            background: #FF2A4B;
+            color: #161616;
+            box-shadow: 0 0 15px rgba(255, 42, 75, 0.5);
+        }
+
+        /* --- Выделенный текст в блоке «О Тето» --- */
+        .about-main-card p span.hl-dark {
+            color: #D44242;
+            font-weight: 700;
+        }
+        body.light-theme .about-main-card p span.hl-dark {
+            color: #D44242 !important;
+            font-weight: 700;
+        }
+        body:not(.light-theme) .about-main-card p span.hl-dark {
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+        /* --- Меню навигации --- */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-left: auto; /* ← ВОТ ЭТА СТРОКА ПРИЖИМАЕТ ССЫЛКИ ВПРАВО */
+            margin-right: 20px; /* Отступ от кнопки переключения темы */
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            cursor: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+        }
+        ::selection {
+    background: var(--accent-red-light);
+    color: #fff;
+}
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <nav class="nav-bar">
+        <div class="nav-logo">Kasane Teto</div>
+        
+        <!-- ССЫЛКИ НА ГЛАВНЫЕ БЛОКИ -->
+        <div class="nav-links" id="navLinks">
+            <a href="#about">О Тето</a>
+            <a href="#history">История</a>
+            <a href="#songs">Песни</a>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle">☪</button>
+        <!-- Бургер для мобильных -->
+        <button class="burger" id="burgerBtn">☰</button>
+    </nav>
+
+    <section class="hero" id="hero">
+        <img src="images/1200.png" class="hero-img-left" alt="Teto Left">
+        <img src="images/latest.png" class="hero-img-right" alt="Teto Right">
+        
+        <div class="hero-bg-text" id="heroBgText">TETO</div>
+        <div class="hero-content" id="heroContent" style="position: relative; z-index: 2;">
+            <div class="hero-avatar">TETO</div>
+            <h2>VIRTUAL SINGER</h2>
+            <h1>Касанэ Тето</h1>
+            <p style="max-width: 500px; color: var(--text-muted); font-size: 1.3rem; font-family: 'Orbitron', sans-serif; margin-top: -10px;">
+                «Первоапрельская шутка, ставшая реальностью. От UTAU до Synthesizer V».
+            </p>
+            <div class="audio-player">
+                <button class="play-btn" id="playBtn">▶</button>
+                <div class="player-text"><span>Kasane Territory</span></div>
+            </div>
+        </div>
+        <div class="scroll-hint">SCROLL ↓</div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Кто такая Тето?</h2>
+            <div class="about-content">
+                <div class="about-main-card">
+                    <h3>Касанэ Тето</h3>
+                    <p><span class="hl-dark">Популярная японская виртуальная певица</span> и персонаж программ для синтеза вокала, таких как <span class="hl-dark">UTAU</span> и <span class="hl-dark">Synthesizer V</span>.</p>
+                    <p>Её часто принимают за вокалоида из-за внешнего сходства и регулярных дуэтов с Хацунэ Мику, хотя официально она к этому бренду не относится.</p>
+                    <p>У Тэто запоминающийся образ: <span class="hl-dark">малиновые хвостики в виде дрелей</span>, характер озорной цундэрэ, <span class="hl-dark">статус 31-летней химеры</span> и любовь к французским багетам.</p>
+                    <p>Благодаря яркой внешности и мощному, эмоциональному голосу она <span class="hl-dark">стала одной из главных звёзд интернет-музыки и фанатской культуры</span>.</p>
+                    <div class="lore-full-text" id="loreText">
+                        <p>История Тето началась 1 апреля 2008 года на японском форуме 2channel. Пользователи решили разыграть сообщество, создав фейкового VOCALOID-персонажа. Имя, дизайн и характер были выбраны случайным образом из предложений форумчан.</p>
+                        <p>Шутка стала реальностью. Уже 13 апреля 2008 года вышел первый голосовой банк для программы UTAU. Голосом Тето стала певица Ооямано Маё. Для управления правами и продвижения персонажа был создан кружок «TWINDRILL», который наладил сотрудничество с Crypton Future Media.</p>
+                        <p>3 апреля 2023 года состоялся релиз AI-версии голоса для Synthesizer V. Тето получила значительный редизайн, чтобы отличаться от пародии на Хацунэ Мику, и зазвучала невероятно реалистично. 24 апреля 2025 года Тето обрела способность говорить благодаря банку для VOICEPEAK, открыв новые возможности для фанатского творчества.</p>
+                    </div>
+                </div>
+                <div class="about-side-cards">
+                    <div class="side-card" style="font-family: 'Orbitron', sans-serif; text-align: center;">
+                        <div class="num" style="font-family: 'Orbitron', sans-serif;">18 лет на сцене</div>
+                        <div class="sub-desc" style="font-family: 'Orbitron', sans-serif;">(с 1 апреля 2008 года)</div>
+                    </div>
+                    <div class="side-card" style="text-align: left; align-items: flex-start; padding: 25px; font-family: 'Orbitron', sans-serif;">
+                        <div style="font-size: 24px; font-weight: 700; color: #AFAEAE; margin-bottom: 15px; line-height: 1.2;">
+                            <span style="color: #FF2A4B;">Голос сэйю:</span><br><strong>Маё Оямано</strong>
+                        </div>
+                        <div style="font-size: 24px; font-weight: 900; color: #FF2A4B; margin-bottom: 2px; line-height: 1.2;">Десятки тысяч фанатских песен и каверов</div>
+                        <div style="font-size: 24px; font-weight: 700; color: #AFAEAE; line-height: 1.2;">(и около 20 официальных демо)</div>
+                    </div>
+                </div>
+                <img src="images/360.png" class="about-img-360" alt="Teto 360">
+            </div>
+        </div>
+    </section>
+
+    <section class="catchphrases" id="catchphrases">
+        <div class="container">
+            <h2 class="section-title">Официальные и фанатские фразы</h2>
+            <div class="catchphrases-grid">
+                <div class="phrase-card">
+                    <h3>«Я возьмусь за любой микрофон!»</h3>
+                    <p>Официальный слоган Тето, означающий, что её голос подходит для любых жанров и песен.</p>
+                    <span class="author">— KASANE TETO</span>
+                </div>
+                <div class="phrase-card">
+                    <h3>«Ты и правда дурак!»</h3>
+                    <p>Главная официальная фраза Тето, появившаяся ещё в первоапрельском розыгрыше 2008 года. Изначально ею дразнили пользователей, поверивших, что она настоящий вокалоид, но со временем реплика стала визитной карточкой её дерзкого характера и обязательной пасхалкой в культовых песнях.</p>
+                    <span class="author">— KASANE TETO</span>
+                </div>
+                <div class="phrase-card">
+                    <h3>«Я — груша!»</h3>
+                    <p>В августе 2024 года участник фанатского Discord-сообщества в шутку совместил лицо Касане Тето с грушей, подписав картинку «ужасное существо» (horrible creature). Коллаж быстро завирусился в соцсетях благодаря своей абсурдности и игре слов — так появилось прозвище Pearto (pear + Teto). Поклонники подхватили этот образ, озвучив персонажа на движке Synthesizer V со слоганом «I am a pear» («Я — груша»), и превратили локальный прикол в популярный интернет-мем с множеством артов, анимаций и треков.</p>
+                    <span class="author">— KASANE TETO (Pearto)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="quote-banner">
+        <div class="quote-banner-content">
+            <img src="images/baget.png" class="deco-img img-baget" alt="Багет">
+            <img src="images/tomato.png" class="deco-img img-tomato" alt="Томат">
+            <img src="images/teto1.png" class="deco-img img-teto1" alt="Тето 1">
+            <img src="images/chibi.png" class="deco-img img-chibi" alt="Чиби">
+            <img src="images/pear.png" class="deco-img img-pear" alt="Груша">
+
+            <div class="deco-sym sym-h1">♡</div>
+            <div class="deco-sym sym-h2">♡</div>
+            <div class="deco-sym sym-h3">♡</div>
+            <div class="deco-sym sym-n1">♫</div>
+            <div class="deco-sym sym-n2">♫</div>
+            <div class="deco-sym sym-n3">♪</div>
+            <div class="deco-sym sym-n4">♩</div>
+            <div class="deco-sym sym-teto">Тето</div>
+
+            <div class="banner-text">
+                ✦ Багет — это не еда, это стиль жизни ✦                
+                <span>— KASANE TETO</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="history" id="history">
+        <div class="history-bg-star star-1">✦</div>
+        <div class="history-bg-star star-2">✦</div>
+        <div class="history-bg-star star-3">✦</div>
+        <div class="history-bg-star star-4">✦</div>
+        <div class="history-bg-star star-5">✦</div>
+        <div class="history-bg-star star-6">✦</div>
+        <div class="container">
+            <h2 class="section-title">История</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2008</div>
+                    <div class="timeline-content">
+                        <h3>Первоапрельская шутка</h3>
+                        <p>1 апреля 2008 года на японском форуме 2channel пользователи решили разыграть сообщество, создав фейкового VOCALOID-персонажа. Имя, дизайн и характер были выбраны случайным образом из предложений форумчан.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2008</div>
+                    <div class="timeline-content">
+                        <h3>Воплощение в реальность (UTAU)</h3>
+                        <p>Шутка стала реальностью. Уже 13 апреля 2008 года вышел первый голосовой банк для программы UTAU. Голосом Тето стала певица Ооямано Маё.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2009-2010</div>
+                    <div class="timeline-content">
+                        <h3>Создание TWINDRILL</h3>
+                        <p>Для управления правами и продвижения персонажа был создан кружок «TWINDRILL». Они наладили сотрудничество с Crypton Future Media, что позволило Тето выйти на коммерческий уровень.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2023</div>
+                    <div class="timeline-content">
+                        <h3>Новая эра: Synthesizer V AI</h3>
+                        <p>3 апреля 2023 года состоялся релиз AI-версии голоса для Synthesizer V. Тето получила значительный редизайн, чтобы отличаться от пародии на Хацунэ Мику, и зазвучала невероятно реалистично.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2025</div>
+                    <div class="timeline-content">
+                        <h3>За пределами музыки (VOICEPEAK)</h3>
+                        <p>24 апреля 2025 года Тето обрела способность говорить. Банк для VOICEPEAK подарил ей живой разговорный голос, открыв новые возможности для фанатского творчества — от озвучки видео до интерактивных проектов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="specs" id="specs">
+        <div class="container">
+            <h2 class="section-title">Параметры</h2>
+            <div class="specs-grid">
+                <div class="spec-card-new">
+                    <div class="spec-icon-left"><img src="images/tort.png" alt="Возраст" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;"></div>
+                    <div class="spec-info-right">
+                        <span class="spec-label-new">Возраст</span>
+                        <span class="spec-value-new">31 год</span>
+                        <span class="spec-note-new">Официально (выглядит на 15)</span>
+                    </div>
+                </div>
+                <div class="spec-card-new">
+                    <div class="spec-icon-left"><img src="images/lineika.png" alt="Рост" style="width: 47px; height: 47px; object-fit: contain; border-radius: 15px; margin: auto;"></div>
+                    <div class="spec-info-right">
+                        <span class="spec-label-new">Рост</span>
+                        <span class="spec-value-new">159.5 см</span>
+                        <span class="spec-note-new">Канонический рост</span>
+                    </div>
+                </div>
+                <div class="spec-card-new">
+                    <div class="spec-icon-left"><img src="images/ves.png" alt="Вес" style="width: 40px; height: 40px; object-fit: contain; border-radius: 15px; margin: auto;"></div>
+                    <div class="spec-info-right">
+                        <span class="spec-label-new">Вес</span>
+                        <span class="spec-value-new">47 кг</span>
+                        <span class="spec-note-new">Официальный вес</span>
+                    </div>
+                </div>
+                <div class="spec-card-new">
+                    <div class="spec-icon-left"><img src="images/gen.png" alt="Вид" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;"></div>
+                    <div class="spec-info-right">
+                        <span class="spec-label-new">Вид</span>
+                        <span class="spec-value-new">Химера</span>
+                        <span class="spec-note-new">Кимера (キメラ)</span>
+                    </div>
+                </div>
+                <div class="spec-card-new">
+                    <div class="spec-icon-left"><img src="images/teto.png" alt="Прическа" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;"></div>
+                    <div class="spec-info-right">
+                        <span class="spec-label-new">Прическа</span>
+                        <span class="spec-value-new">Twindrills</span>
+                        <span class="spec-note-new">Спиральные хвостики</span>
+                    </div>
+                </div>
+                <div class="spec-card-new">
+                    <div class="spec-icon-left"><img src="images/golos.png" alt="Сейю" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;"></div>
+                    <div class="spec-info-right">
+                        <span class="spec-label-new">Сейю (Голос)</span>
+                        <span class="spec-value-new">Оямано Маё </span>
+                        <span class="spec-note-new">Oyamano Mayo
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="voicebanks" id="voicebanks">
+        <div class="container">
+            <h2 class="section-title">Голосовые движки</h2>
+            <div class="vb-grid">
+                <div class="vb-card">
+                    <h3>UTAU</h3>
+                    <span class="year">2008</span>
+                    <p>С этого всё началось. Легендарный движок, сделавший Тето народной любимицей. Огромное количество фанатских каверов и оригинальных песен.</p>
+                </div>
+                <div class="vb-card">
+                    <h3>Synthesizer V AI</h3>
+                    <span class="year">2023</span>
+                    <p>Прорыв. Благодаря технологии ИИ голос Тето стал невероятно живым и выразительным. Новый дизайн и профессиональное звучание.</p>
+                </div>
+                <div class="vb-card">
+                    <h3>VOICEPEAK</h3>
+                    <span class="year">2025</span>
+                    <p>Расширение возможностей. Тето теперь не только поёт, но и может говорить, что открывает новые горизонты для творчества.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="songs" id="songs">
+        <div class="container">
+            <h2 class="section-title">Популярные песни</h2>
+            <div class="songs-grid">
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+YARARARA" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>YARARARA (ヤラララ)</h4><span class="artist">AnythingBecomeMoe</span></div>
+                    <div class="song-views"><span class="count">57M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+Brain+Rot" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Brain Rot</h4><span class="artist">Tokyo Manaka</span></div>
+                    <div class="song-views"><span class="count">42M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Mesmerizer+Kasane+Teto" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Mesmerizer</h4><span class="artist">32ki (feat. Miku)</span></div>
+                    <div class="song-views"><span class="count">265M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+Tetoris" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Tetoris (テトリス)</h4><span class="artist">Hiiragi Magnetite</span></div>
+                    <div class="song-views"><span class="count">149M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+Override" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Override (オーバーライド)</h4><span class="artist">Yoshida Yasei</span></div>
+                    <div class="song-views"><span class="count">123M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+PPPP" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>PPPP</h4><span class="artist">TAK</span></div>
+                    <div class="song-views"><span class="count">70M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+I%27m+talking+to+you" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>I'm talking to you!</h4><span class="artist">pinata</span></div>
+                    <div class="song-views"><span class="count">18M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+Yoshiwara+Lament" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Yoshiwara Lament</h4><span class="artist">asa</span></div>
+                    <div class="song-views"><span class="count">8,4M</span><span class="label">мем-гимн</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+Toxic+Gossip+Train" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Toxic Gossip Train</h4><span class="artist">Kikuo</span></div>
+                    <div class="song-views"><span class="count">3.2M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://youtu.be/PqpCRSOUuIE?si=8vErg07Jxjl9Ynjx" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Signaling</h4><span class="artist">AnythingBecomeMoe</span></div>
+                    <div class="song-views"><span class="count">38M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+Execution+Clap" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Otomachi Una</h4><span class="artist">Trap Chic</span></div>
+                    <div class="song-views"><span class="count">23M</span><span class="label">YouTube</span></div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=Kasane+Teto+Swipe+Swipe" target="_blank" rel="noopener noreferrer" class="song-card">
+                    <div class="song-info"><h4>Swipe Swipe</h4><span class="artist">Pinata</span></div>
+                    <div class="song-views"><span class="count">12M</span><span class="label">YouTube</span></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="facts" id="facts">
+        <div class="container">
+            <h2 class="section-title">Интересные факты</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <h4>Тето не любит сравнения с дрелью</h4>
+                    <p>Её хвостики называют «дрелями» (drills), и даже официальное название причёски — Twindrills — переводится как «двойные свёрла». Однако в фандоме упоминается, что Тето не любит, когда её причёску сравнивают с бурами, и предпочитает называть их просто «спиральными хвостиками».</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Метка «0401»</h4>
+                    <p>Изначально на её плече была цифра «04» (как пародия на «04»-й вокалоид от Crypton). Но после шутки её сменили на «0401», чтобы увековечить дату её «рождения» — 1 апреля (День смеха).</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Официальный «брат» или «мужская версия»</h4>
+                    <p>Существует официально признанный производный персонаж — Касане Тедд созданный в 2008 году. Его голос получается, если в настройках войсбанка Тето выкрутить параметр «Гендер» (Gender) на +30.</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Жанры</h4>
+                    <p>Тето поёт в самых разных жанрах: от милых поп-песен до тяжёлого металла, дарквейва и экспериментальной электроники. Её голос универсален и подходит для любого стиля.</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Голос записал подросток</h4>
+                    <p>Хотя Тето официально 31 год, её голосовой провайдер, певица Оямано Маё, на момент записи первых сэмплов в 2008 году была школьницей. Это придаёт её вокалу ту самую юную и звонкую окраску.</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Любимая страна — Норвегия</h4>
+                    <p>Ещё одна случайная деталь из первоапрельского опроса. Никакой глубокой лору-причины нет, просто так решили пользователи форума.</p>
+                </div>
+                <div class="fact-card">
+                    <h4>«Двойной звук»</h4>
+                    <p>Фамилия «Касанэ» (重音) означает «тяжёлый звук» или «накладывающийся/двойной звук». А имя «Тето» — это сокращение от названия пародийной песни «Tetopettenson».</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Плохо поёт (по документам)</h4>
+                    <p>В графе «слабое место» официально указано «пение». Это ироничная отсылка к тому, что первые версии её голосового банка звучали довольно грубо, и фанатам приходилось изрядно потрудиться, чтобы она зазвучала хорошо.</p>
+                </div>
+                <div class="fact-card">
+                    <h4>«Кимера» — это не только вид</h4>
+                    <p>В случае с Тето это означает не мифическое существо, а «гибридную сборку». Она сочетает в себе черты пародии на Vocaloid, уникальный голос сейю и фантастический дизайн со спиральными хвостами. Это причина, по которой её нельзя назвать просто «программой» или «человеком».</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Возрастные отговорки</h4>
+                    <p>31 год, но выглядит на 16. Это официальное противоречие, заложенное в самом персонаже. Каноничный возраст Тето — 31 год, и он не меняется с момента создания. А вот внешность и голос остаются юными. В фэндоме это объясняют по-разному: кто-то — тем, что «химеры стареют иначе», кто-то — просто мемом.</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Багет</h4>
+                    <p>Касане Тето обожает багеты. Это настолько укоренилось в фандоме, что багет стал неофициальным символом персонажа наравне со спиральными хвостиками.</p>
+                </div>
+                <div class="fact-card">
+                    <h4>Умеет продлевать аренду DVD</h4>
+                    <p>В официальном профиле в графе «сильные стороны» указано именно это — «продление аренды DVD». Навык никак не связан с музыкой: он попал в канон случайно, когда настройки персонажа собирали на форуме 2channel. Контраст с «слабой стороной — пение» делает Тето по-особенному живой и забавной.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Фан-арты</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/IMG1.jpg" alt="Фан-арт 1"></div>
+                <div class="gallery-item"><img src="images/IMG2.jpg" alt="Фан-арт 2"></div>
+                <div class="gallery-item"><img src="images/IMG3.jpg" alt="Фан-арт 3"></div>
+                <div class="gallery-item"><img src="images/IMG4.jpg" alt="Фан-арт 4"></div>
+                <div class="gallery-item"><img src="images/IMG5.jpg" alt="Фан-арт 5"></div>
+                <div class="gallery-item"><img src="images/IMG6.jpg" alt="Фан-арт 6"></div>
+                <div class="gallery-item"><img src="images/IMG7.jpg" alt="Фан-арт 7"></div>
+                <div class="gallery-item"><img src="images/IMG8.jpg" alt="Фан-арт 8"></div>
+            </div>
+            <a href="https://www.pinterest.com/search/pins/?q=kasane%20teto" target="_blank" rel="noopener noreferrer" class="gallery-more-btn">Смотреть больше ↗</a>
+        </div>
+    </section>
+
+    <section class="glossary" id="glossary">
+        <div class="container">
+            <h2 class="section-title">Справочник терминов</h2>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <div class="glossary-header">Войсбанк (Voicebank)</div>
+                    <div class="glossary-body"><p>Набор записанных звуков голоса реального человека, используемый в синтезаторах для создания пения виртуального персонажа.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">UTAU</div>
+                    <div class="glossary-body"><p>Бесплатная японская программа для синтеза пения. Именно в ней Касане Тето дебютировала как персонаж.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">Synthesizer V</div>
+                    <div class="glossary-body"><p>Современный платный движок для создания пения с помощью ИИ. Тето получила свою AI-версию для него в 2023 году.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">Сейю (Seiyuu)</div>
+                    <div class="glossary-body"><p>Японский термин, обозначающий актёра озвучивания. Голосом Тето является певица Ооямано Маё.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">TWINDRILL</div>
+                    <div class="glossary-body"><p>Официальный проект (кружок), который управляет правами на персонажа Касане Тето и занимается выпуском её голосовых банков.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">Химера (Кимера)</div>
+                    <div class="glossary-body"><p>Официальный «вид» Тето. Объясняет её фантастический дизайн, например, спиральные хвосты, которые не могут быть у обычного человека.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">Vocaloid</div>
+                    <div class="glossary-body"><p>Технология и ПО для синтеза пения, а также общее название для персонажей (например, Хацунэ Мику). Тето изначально была пародией на Vocaloid.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">AI-вокал</div>
+                    <div class="glossary-body"><p>Современный метод синтеза голоса с использованием искусственного интеллекта. Позволяет добиться невероятной реалистичности.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">Кавер (Cover)</div>
+                    <div class="glossary-body"><p>Перепевка существующей песни. В сообществе UTAU и Vocaloid каверы — это способ показать, как персонаж исполняет известную композицию.</p></div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-header">2channel / 4chan</div>
+                    <div class="glossary-body"><p><strong>2channel</strong> (сейчас известен как 5channel) — это крупнейший японский анонимный форум, на котором 1 апреля 2008 года и появилась Тето. Изначально это была просто шутка местных пользователей, которые придумали «фейкового» персонажа. Позже Тето полюбилась западному имиджборду <strong>4chan</strong>, где получила неофициальный титул «Королевы 4chan». Именно на этих платформах зародились её главные мемы — любовь к багетам, грушам и культовая фраза «Я не Мику!». Без этих форумов Тето никогда бы не стала тем культурным феноменом, которым является сейчас.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="forum" id="forum">
+        <div class="container">
+            <h2 class="section-title">Обсуждение</h2>
+            <div class="forum-form">
+                <h3>Оставить комментарий</h3>
+                <input type="text" id="commentName" placeholder="Ваше имя" maxlength="40">
+                <textarea id="commentText" placeholder="Ваш комментарий..." maxlength="1000"></textarea>
+                <button id="submitComment">Отправить</button>
+            </div>
+            <div class="forum-list" id="forumList"></div>
+        </div>
+    </section>
+
+    <section class="official-link-section">
+        <div class="container">
+            <a href="https://kasaneteto.jp/" target="_blank" rel="noopener noreferrer" class="official-btn">Официальный сайт (JP) ↗</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Фан-сайт, посвященный виртуальной певице Касанэ Тето (重音テト).</p>
+            <p style="margin-top: 5px; font-size: 0.8rem; opacity: 0.7;">
+                Все права на персонажа принадлежат TWINDRILL / Crypton Future Media.
+            </p>
+            <!-- ВОТ ЭТА НОВАЯ СТРОКА: -->
+            <p style="margin-top: 5px; font-size: 0.8rem; opacity: 0.7;">
+                Учебный проект. Создан в рамках учебной практики ГБПОУ НСО «НЭК».
+            </p>
+        </div>
+    </footer>
+
+    <!-- Кнопка "Наверх" -->
+    <button id="scrollTopBtn" title="Наверх">↑</button>
+
+    <!-- Кнопка "Связаться" -->
+    <button id="contactOpenBtn" class="floating-btn" title="Связаться со мной">✉</button>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СВЯЗИ -->
+    <div class="contact-modal-overlay" id="contactModal">
+        <div class="contact-modal-box">
+            <button class="contact-modal-close" id="contactCloseBtn">✖</button>
+            <h3>Связаться со мной</h3>
+            <form id="contactForm" action="https://formspree.io/f/mkjboepe" method="POST">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="email" name="email" placeholder="Ваш Email" required>
+                <textarea name="message" placeholder="Ваше сообщение..." required></textarea>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <audio id="memeAudio" src="images/Kasane Teto - Teto territory.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

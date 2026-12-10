@@ -1,0 +1,492 @@
+/* ============================================================
+   LIGHT THEME — на основе градиента из Frame 1
+   Ключевой цвет: #FF2A4B
+   ============================================================ */
+
+   body.light-theme {
+    --bg-dark: #f4f0ee;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fff5f3;
+    --accent-red: #FF2A4B;
+    --accent-red-light: #FF2A4B;
+    --accent-red-glow: rgba(255, 42, 75, 0.25);
+    --accent-secondary: #D98535;
+    --text-main: #1a1210;
+    --text-muted: #6b5a54;
+    --border-color: #e8d8d2;
+    --card-shadow: 0 4px 14px rgba(90, 40, 30, 0.08);
+    --card-shadow-hover: 0 10px 30px rgba(255, 42, 75, 0.18);
+
+    background-color: #f4f0ee;
+    background-image: linear-gradient(
+        185deg,          /* ← Тот же разворот */
+        #f4f0ee 4.42%,
+        #f0e6e2 7.62%,
+        #eddcd6 12.04%,
+        #ffffff 12.04%,
+        #faf5f2 16.86%,
+        #e8cfc8 25.29%,
+        rgba(255, 235, 230, 0.85) 28.9%,
+        rgba(245, 235, 230, 0.6) 34.92%,
+        rgba(240, 220, 215, 0.9) 42.55%,
+        #fdf8f5 45.76%,
+        #f5e8e4 56.19%,
+        #faf0ec 63.01%,
+        #f2e0da 71.44%,
+        #ffffff 77.86%,
+        #f8eeea 82.68%
+    );
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* --- Светлая тема: карточки и элементы --- */
+body.light-theme .nav-bar {
+    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid var(--border-color);
+}
+body.light-theme .nav-logo {
+    color: var(--accent-red);
+}
+body.light-theme .theme-toggle {
+    background: var(--bg-card);
+    border: 2px solid var(--accent-red);
+    color: #FFB347;
+    box-shadow: 0 4px 15px var(--accent-red-glow);
+}
+body.light-theme .theme-toggle:hover {
+    background: var(--accent-red);
+    color: #fff;
+}
+
+/* --- Секции --- */
+body.light-theme .section-title {
+    color: var(--text-main);
+    text-shadow: 0 0 20px var(--accent-red-glow);
+}
+body.light-theme .section-title::after {
+    background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+}
+
+/* --- Hero --- */
+body.light-theme .hero-bg-text {
+    color: var(--border-color);
+    opacity: 0.25;
+}
+body.light-theme .hero h1 {
+    background: linear-gradient(135deg, var(--text-main) 30%, var(--accent-red) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px var(--accent-red-glow));
+}
+body.light-theme .hero h2 {
+    color: var(--accent-secondary);
+}
+body.light-theme .hero-avatar {
+    background: var(--bg-card);
+    border: 6px solid var(--accent-red-light);
+    color: var(--accent-red);
+    box-shadow: 0 0 2px #FF2A4B, 0 0 10px #FF2A4B, 0 0 50px rgba(255, 42, 75, 0.8);
+}
+body.light-theme .hero-avatar::after {
+    background: rgba(0, 0, 0, 0.5);
+}
+body.light-theme .scroll-hint {
+    color: var(--text-muted);
+}
+
+/* --- Аудиоплеер --- */
+body.light-theme .audio-player {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .play-btn {
+    background: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 0 15px var(--accent-red-glow);
+}
+body.light-theme .play-btn:hover {
+    box-shadow: 0 0 25px var(--accent-red);
+}
+body.light-theme .player-text {
+    color: var(--text-muted);
+}
+body.light-theme .player-text span {
+    color: var(--text-main);
+}
+
+/* --- About --- */
+body.light-theme .about-main-card,
+body.light-theme .side-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .about-main-card h3 {
+    color: var(--accent-secondary);
+}
+body.light-theme .about-main-card p {
+    color: #3a2a26;
+}
+body.light-theme .side-card .num {
+    color: var(--accent-red);
+}
+body.light-theme .side-card .desc {
+    color: var(--text-main);
+}
+body.light-theme .side-card .sub-desc {
+    color: #000000;
+}
+body.light-theme .lore-btn {
+    border: 2px solid var(--accent-red);
+    color: var(--accent-red);
+}
+body.light-theme .lore-btn:hover {
+    background: var(--accent-red);
+    color: #fff;
+}
+body.light-theme .lore-full-text {
+    background: rgba(255, 42, 75, 0.05);
+    border-left: 3px solid var(--accent-red);
+    color: var(--text-main);
+}
+
+/* --- Catchphrases --- */
+body.light-theme .phrase-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .phrase-card:hover {
+    border-color: var(--accent-red);
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .phrase-card::before {
+    color: var(--accent-red);
+    opacity: 0.12;
+}
+body.light-theme .phrase-card h3 {
+    color: var(--accent-red);
+}
+body.light-theme .phrase-card h3::after {
+    color: var(--accent-secondary);
+}
+body.light-theme .phrase-card p {
+    color: #4a3a35;
+}
+body.light-theme .phrase-card .author {
+    color: var(--accent-secondary);
+}
+
+/* --- Quote --- */
+body.light-theme .quote-block {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+body.light-theme .quote-block p::before,
+body.light-theme .quote-block p::after {
+    color: var(--accent-red);
+}
+body.light-theme .quote-author {
+    color: var(--accent-secondary);
+}
+body.light-theme .quote-slogan {
+    color: var(--accent-red);
+    border-top: 1px dashed var(--border-color);
+}
+
+/* --- Timeline --- */
+body.light-theme .timeline::before {
+    background: linear-gradient(to bottom, transparent, var(--accent-red), transparent);
+}
+body.light-theme .timeline-dot {
+    background: var(--accent-red);
+    box-shadow: 0 0 18px var(--accent-red);
+}
+body.light-theme .timeline-date {
+    color: var(--accent-red);
+}
+body.light-theme .timeline-content {
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent-red);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .timeline-content:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .timeline-content h3 {
+    color: var(--accent-secondary);
+}
+body.light-theme .timeline-content p {
+    color: #4a3a35;
+}
+body.light-theme .history-bg-star {
+    color: var(--accent-red);
+    opacity: 0.35;
+}
+
+/* --- Specs --- */
+body.light-theme .spec-card-new {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .spec-card-new:hover {
+    border-color: var(--accent-red);
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .spec-icon-left {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+}
+body.light-theme .spec-label-new {
+    color: var(--text-muted);
+}
+body.light-theme .spec-value-new {
+    color: var(--text-main);
+}
+body.light-theme .spec-note-new {
+    color: var(--accent-secondary);
+}
+
+/* --- Voicebanks --- */
+body.light-theme .vb-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .vb-card:hover {
+    border-color: var(--accent-red);
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .vb-card h3 {
+    color: var(--accent-secondary);
+}
+body.light-theme .vb-card .year {
+    background: rgba(255, 42, 75, 0.12);
+    color: var(--accent-red);
+}
+body.light-theme .vb-card p {
+    color: #4a3a35;
+}
+
+/* --- Songs --- */
+body.light-theme .song-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .song-card:hover {
+    border-color: var(--accent-red);
+    background: var(--bg-card-hover);
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .song-info h4 {
+    color: var(--text-main);
+}
+body.light-theme .song-info .artist {
+    color: var(--text-muted);
+}
+body.light-theme .song-views .count {
+    color: var(--accent-secondary);
+}
+body.light-theme .song-views .label {
+    color: var(--text-muted);
+}
+
+/* --- Facts --- */
+body.light-theme .fact-card {
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent-secondary);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .fact-card:hover {
+    background: var(--bg-card-hover);
+    border-left-color: var(--accent-red);
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .fact-card h4 {
+    color: var(--accent-secondary);
+}
+body.light-theme .fact-card p {
+    color: #4a3a35;
+}
+
+/* --- Gallery --- */
+body.light-theme .gallery-item {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+}
+body.light-theme .gallery-item:hover {
+    border-color: var(--accent-red);
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .gallery-item .placeholder-box {
+    background: #FFEDED;
+    color: #D8C1C1;
+}
+body.light-theme .gallery-more-btn {
+    border: 2px solid var(--accent-red);
+    color: var(--accent-red);
+}
+body.light-theme .gallery-more-btn:hover {
+    background: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 0 25px var(--accent-red-glow);
+}
+
+/* --- Glossary --- */
+body.light-theme .glossary-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+}
+body.light-theme .glossary-item:hover {
+    border-color: var(--accent-red);
+    box-shadow: var(--card-shadow-hover);
+}
+body.light-theme .glossary-header {
+    color: var(--accent-secondary);
+}
+body.light-theme .glossary-body {
+    color: #4a3a35;
+}
+
+/* --- Forum --- */
+body.light-theme .forum-form {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+}
+body.light-theme .forum-form h3 {
+    color: var(--accent-secondary);
+}
+body.light-theme .forum-form input,
+body.light-theme .forum-form textarea {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+body.light-theme .forum-form input:focus,
+body.light-theme .forum-form textarea:focus {
+    border-color: var(--accent-red);
+}
+body.light-theme .forum-form button {
+    background: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 0 15px var(--accent-red-glow);
+}
+body.light-theme .forum-form button:hover {
+    box-shadow: 0 0 25px var(--accent-red-glow);
+}
+body.light-theme .forum-comment {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-red);
+    box-shadow: var(--card-shadow);
+}
+body.light-theme .forum-comment-author {
+    color: var(--accent-secondary);
+}
+body.light-theme .forum-comment-date {
+    color: var(--text-muted);
+}
+body.light-theme .forum-comment-text {
+    color: #3a2a26;
+}
+body.light-theme .forum-reply-btn {
+    border: 1px solid var(--accent-red);
+    color: var(--accent-red);
+}
+body.light-theme .forum-reply-btn:hover {
+    background: var(--accent-red);
+    color: #fff;
+}
+body.light-theme .forum-replies {
+    border-left: 2px dashed var(--border-color);
+}
+body.light-theme .forum-reply {
+    background: rgba(255, 42, 75, 0.05);
+}
+body.light-theme .forum-empty {
+    color: var(--text-muted);
+}
+body.light-theme .forum-reply-form input,
+body.light-theme .forum-reply-form textarea {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+body.light-theme .forum-reply-form button {
+    background: var(--accent-red);
+    color: #fff;
+}
+
+/* --- Official --- */
+body.light-theme .official-btn {
+    border: 2px solid var(--accent-red);
+    color: var(--accent-red);
+    box-shadow: 0 0 20px var(--accent-red-glow);
+}
+body.light-theme .official-btn:hover {
+    background: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 0 40px var(--accent-red-glow);
+}
+
+/* --- Footer --- */
+body.light-theme footer {
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+/* --- Scrollbar --- */
+body.light-theme ::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+body.light-theme ::-webkit-scrollbar-thumb {
+    background: var(--accent-red);
+}
+/* --- Полоса с багетом (#8F8F8F) --- */
+body.light-theme .quote-banner {
+    background: #8F8F8F !important;
+    background-color: #8F8F8F !important;
+    background-image: none !important;
+}
+body.light-theme .side-card div[style*="#AFAEAE"] {
+    color: #000000 !important;
+}
+/* Треугольник на заднем фоне (светлая тема) */
+body.light-theme .song-card::before {
+    color: #EDEDED; 
+}
+/* --- Кнопки "Наверх" и "Связаться" в светлой теме --- */
+body.light-theme .floating-btn,
+body.light-theme #scrollTopBtn {
+    background: var(--bg-card); /* Белый или почти белый фон карточки */
+    color: var(--accent-red); /* Красная иконка, чтобы было видно */
+    border: 1px solid var(--border-color);
+}
+
+body.light-theme .floating-btn:hover,
+body.light-theme #scrollTopBtn:hover {
+    background: var(--accent-red);
+    color: #fff;
+    border-color: var(--accent-red);
+    box-shadow: 0 0 15px var(--accent-red-glow);
+}
